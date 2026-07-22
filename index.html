@@ -1,0 +1,951 @@
+<html lang="es">
+<head>
+  <meta charset="UTF-8"></meta>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"></meta>
+  <title>BurgerZone – Comida Rápida & Calidad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Nunito:wght@400;600;700;900&amp;display=swap" rel="stylesheet"></link>
+  <style>
+    :root {
+      --rojo: #E8291C;
+      --rojo-oscuro: #B51E13;
+      --amarillo: #FFD700;
+      --negro: #111111;
+      --gris-oscuro: #1a1a1a;
+      --gris-medio: #2a2a2a;
+      --blanco: #FFFFFF;
+      --crema: #FFF8F0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--negro);
+      color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 5%;
+      background: rgba(17,17,17,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--rojo);
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--amarillo);
+      letter-spacing: 3px;
+      text-decoration: none;
+    }
+    .logo span { color: var(--rojo); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--blanco);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amarillo); }
+
+    .btn-pedido {
+      background: var(--rojo);
+      color: var(--blanco) !important;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 900 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .btn-pedido:hover { background: var(--rojo-oscuro) !important; transform: scale(1.05); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 5% 80px;
+      background: radial-gradient(ellipse at 70% 50%, #3a0a05 0%, var(--negro) 65%);
+    }
+
+    .hero-content { max-width: 560px; z-index: 2; animation: fadeUp 0.9s ease both; }
+
+    .badge {
+      display: inline-block;
+      background: var(--rojo);
+      color: var(--blanco);
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      color: var(--blanco);
+      margin-bottom: 18px;
+    }
+    .hero-content h1 span { color: var(--amarillo); }
+
+    .hero-content p {
+      font-size: 1.05rem;
+      color: #ccc;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--rojo);
+      color: var(--blanco);
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 900;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 6px 30px rgba(232,41,28,0.4);
+    }
+    .btn-primary:hover { background: var(--rojo-oscuro); transform: translateY(-3px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--blanco);
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--amarillo); color: var(--amarillo); }
+
+    /* hero image / decoration */
+    .hero-visual {
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(200px, 35vw, 480px);
+      filter: drop-shadow(0 0 60px rgba(232,41,28,0.5));
+      animation: float 4s ease-in-out infinite;
+      z-index: 1;
+      user-select: none;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 40px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--amarillo);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ===== OBJETIVOS ===== */
+    #objetivos {
+      padding: 100px 5%;
+      background: var(--gris-oscuro);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .section-title span { color: var(--rojo); }
+    .section-sub {
+      text-align: center;
+      color: #999;
+      margin-bottom: 60px;
+      font-size: 1rem;
+    }
+
+    .objetivos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .obj-card {
+      background: var(--gris-medio);
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 30px 26px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .obj-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--rojo);
+      border-radius: 4px 0 0 4px;
+    }
+    .obj-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--rojo);
+      box-shadow: 0 12px 40px rgba(232,41,28,0.18);
+    }
+
+    .obj-icon { font-size: 2rem; margin-bottom: 14px; }
+    .obj-card h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--amarillo);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .obj-card p { font-size: 0.9rem; color: #bbb; line-height: 1.6; }
+
+    /* ===== MENÚ ===== */
+    #menu {
+      padding: 100px 5%;
+      background: var(--negro);
+    }
+
+    .menu-filters {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 2px solid #333;
+      color: #999;
+      padding: 8px 22px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--rojo);
+      border-color: var(--rojo);
+      color: var(--blanco);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .menu-card {
+      background: var(--gris-oscuro);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .menu-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #2a1005, #1a0a02);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .tag-veg {
+      display: inline-block;
+      background: #1a4a1a;
+      color: #5dba5d;
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+    .tag-pop {
+      display: inline-block;
+      background: #4a2800;
+      color: var(--amarillo);
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+
+    .menu-info { padding: 20px; }
+    .menu-info h3 { font-size: 1.05rem; font-weight: 900; margin-bottom: 6px; }
+    .menu-info p { font-size: 0.82rem; color: #888; margin-bottom: 14px; line-height: 1.5; }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .precio {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--amarillo);
+    }
+    .precio small { font-family: 'Nunito', sans-serif; font-size: 0.7rem; color: #777; display: block; line-height: 1; }
+
+    .btn-add {
+      background: var(--rojo);
+      color: var(--blanco);
+      border: none;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-add:hover { background: var(--rojo-oscuro); transform: scale(1.15); }
+
+    /* ===== LEALTAD ===== */
+    #lealtad {
+      padding: 100px 5%;
+      background: linear-gradient(135deg, #1a0a02 0%, var(--gris-oscuro) 100%);
+      text-align: center;
+    }
+
+    .lealtad-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .loyalty-levels {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 48px;
+    }
+
+    .level-card {
+      background: var(--gris-medio);
+      border-radius: 20px;
+      padding: 32px 28px;
+      width: 200px;
+      border: 2px solid #333;
+      transition: transform 0.25s, border-color 0.25s;
+      text-align: center;
+    }
+    .level-card:hover { transform: translateY(-8px); border-color: var(--amarillo); }
+
+    .level-icon { font-size: 3rem; margin-bottom: 12px; }
+    .level-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .level-desc { font-size: 0.8rem; color: #999; line-height: 1.5; }
+    .level-bonus {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--amarillo);
+    }
+
+    /* ===== FEEDBACK ===== */
+    #feedback {
+      padding: 100px 5%;
+      background: var(--negro);
+    }
+
+    .feedback-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .stars-row { display: flex; gap: 10px; justify-content: center; margin: 32px 0 20px; }
+    .star {
+      font-size: 2.5rem;
+      cursor: pointer;
+      transition: transform 0.15s;
+      filter: grayscale(1);
+    }
+    .star:hover, .star.active { filter: none; transform: scale(1.2); }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--gris-oscuro);
+      border: 1px solid #333;
+      border-radius: 12px;
+      color: var(--blanco);
+      padding: 14px 18px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+      outline: none;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--rojo); }
+
+    .btn-enviar {
+      background: var(--rojo);
+      color: var(--blanco);
+      border: none;
+      padding: 16px 48px;
+      border-radius: 40px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      display: block;
+      margin: 24px auto 0;
+      transition: background 0.2s, transform 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 25px rgba(232,41,28,0.35);
+    }
+    .btn-enviar:hover { background: var(--rojo-oscuro); transform: translateY(-3px); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0a0a0a;
+      border-top: 2px solid var(--rojo);
+      padding: 60px 5% 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      max-width: 1100px;
+      margin: 0 auto 48px;
+    }
+
+    .footer-brand .logo { font-size: 2.2rem; display: block; margin-bottom: 14px; }
+    .footer-brand p { color: #777; font-size: 0.9rem; line-height: 1.7; max-width: 300px; }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--amarillo);
+      margin-bottom: 18px;
+      font-weight: 900;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a {
+      color: #888;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--blanco); }
+
+    .footer-bottom {
+      border-top: 1px solid #222;
+      padding-top: 24px;
+      text-align: center;
+      color: #555;
+      font-size: 0.8rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .horario {
+      background: var(--gris-medio);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+    .horario-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 4px 0; color: #ccc; }
+    .horario-row span:last-child { color: var(--amarillo); font-weight: 700; }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #25D366;
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      z-index: 200;
+      transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(-50%) rotate(-5deg); }
+      50%       { transform: translateY(-53%) rotate(5deg); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-visual { font-size: 180px; right: -30px; opacity: 0.4; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .stats-row { gap: 24px; }
+      .loyalty-levels { gap: 12px; }
+      .level-card { width: 160px; padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#"><span>Burger</span>Zone</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#objetivos">Nosotros</a></li>
+    <li><a href="#lealtad">Lealtad</a></li>
+    <li><a href="#feedback">Opiniones</a></li>
+    <li><a class="btn-pedido" href="#menu">Pedir Ahora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="badge">⚡ Listo en menos de 5 minutos</div>
+    <h1>Sabor <span>Real.</span> Velocidad <span>Total.</span></h1>
+    <p>La mejor comida rápida de la comunidad, ahora con menú completo, precios claros y promociones exclusivas. ¡Bienvenido a tu nueva experiencia gastronómica!</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#menu">🍔 Ver Menú Completo</a>
+      <a class="btn-secondary" href="#feedback">⭐ Deja tu Opinión</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">+200</div>
+        <div class="stat-label">Clientes felices</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">&lt;5min</div>
+        <div class="stat-label">Tiempo de espera</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15%</div>
+        <div class="stat-label">Descuento miembros</div>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true" class="hero-visual">🍔</div>
+</section>
+
+<!-- OBJETIVOS -->
+<section id="objetivos">
+  <h2 class="section-title">Nuestros <span>Objetivos</span></h2>
+  <p class="section-sub">Comprometidos con la calidad, la rapidez y tu satisfacción</p>
+  <div class="objetivos-grid">
+    <div class="obj-card">
+      <div class="obj-icon">📈</div>
+      <h3>Más Ventas, Más Valor</h3>
+      <p>Aumentar ventas mensuales en un 15% mediante promociones especiales y descuentos exclusivos para nuestros clientes.</p>
+    </div>
+    <div class="obj-card">
+      <div class="obj-icon">💬</div>
+      <h3>Tu Opinión Importa</h3>
+      <p>Implementamos un sistema de retroalimentación para mejorar continuamente la satisfacción de cada cliente.</p>
+    </div>
+    <div class="obj-card">
+      <div class="obj-icon">🥗</div>
+      <h3>Menú Para Todos</h3>
+      <p>Ampliamos nuestro menú con opciones vegetarianas y veganas para que nadie se quede sin su plato favorito.</p>
+    </div>
+    <div class="obj-card">
+      <div class="obj-icon">⏱️</div>
+      <h3>Servicio Ultra-Rápido</h3>
+      <p>Reducimos el tiempo de espera a menos de 5 minutos, porque tu tiempo vale tanto como tu comida.</p>
+    </div>
+    <div class="obj-card">
+      <div class="obj-icon">🏆</div>
+      <h3>Programa de Lealtad</h3>
+      <p>Fidelizamos a nuestros clientes recurrentes con beneficios exclusivos, puntos y recompensas especiales.</p>
+    </div>
+    <div class="obj-card">
+      <div class="obj-icon">🌍</div>
+      <h3>Presencia Digital</h3>
+      <p>Nos posicionamos como la opción preferida de la comunidad a través de presencia web y publicidad local.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section id="menu">
+  <h2 class="section-title">Nuestro <span>Menú</span></h2>
+  <p class="section-sub">Precios claros · Ingredientes frescos · Hecho con amor</p>
+
+  <div class="menu-filters">
+    <button class="filter-btn active">Todo</button>
+    <button class="filter-btn">🍔 Hamburguesas</button>
+    <button class="filter-btn">🌮 Perros &amp; Papas</button>
+    <button class="filter-btn">🥗 Vegano</button>
+    <button class="filter-btn">🥤 Bebidas</button>
+    <button class="filter-btn">🍟 Combos</button>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <div class="menu-img">🍔</div>
+      <div class="menu-info">
+        <div class="tag-pop">⭐ Popular</div>
+        <h3>Burger Clásica</h3>
+        <p>Carne 100% res, lechuga fresca, tomate, queso cheddar y salsa especial de la casa.</p>
+        <div class="menu-footer">
+          <div class="precio">$12.000<small>COP</small></div>
+          <button class="btn-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img">🍔</div>
+      <div class="menu-info">
+        <div class="tag-pop">🔥 Especial</div>
+        <h3>Doble Smash</h3>
+        <p>Doble carne aplastada, doble queso, pepinillos caramelizados y salsa BBQ ahumada.</p>
+        <div class="menu-footer">
+          <div class="precio">$18.000<small>COP</small></div>
+          <button class="btn-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img">🌭</div>
+      <div class="menu-info">
+        <h3>Perro Caliente Completo</h3>
+        <p>Salchicha de res, papas paja, salsas variadas, queso rallado y cebolla crujiente.</p>
+        <div class="menu-footer">
+          <div class="precio">$8.000<small>COP</small></div>
+          <button class="btn-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img">🍟</div>
+      <div class="menu-info">
+        <h3>Papas Fritas Grandes</h3>
+        <p>Papas cortadas a mano, fritas en aceite vegetal, con sal marina y condimentos a elección.</p>
+        <div class="menu-footer">
+          <div class="precio">$6.000<small>COP</small></div>
+          <button class="btn-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img">🥗</div>
+      <div class="menu-info">
+        <div class="tag-veg">🌱 Vegano</div>
+        <h3>Burger Vegana</h3>
+        <p>Medallón de legumbres y avena, aguacate, rúcula, tomate cherry y aderezo de tahini.</p>
+        <div class="menu-footer">
+          <div class="precio">$14.000<small>COP</small></div>
+          <button class="btn-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img">🍟</div>
+      <div class="menu-info">
+        <div class="tag-pop">💥 Combo</div>
+        <h3>Combo BurgerZone</h3>
+        <p>Burger clásica + papas medianas + bebida a elección. El favorito de la comunidad.</p>
+        <div class="menu-footer">
+          <div class="precio">$22.000<small>COP</small></div>
+          <button class="btn-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img">🥤</div>
+      <div class="menu-info">
+        <h3>Malteada Artesanal</h3>
+        <p>Fresa, vainilla o chocolate. Preparada al momento con helado real y leche entera.</p>
+        <div class="menu-footer">
+          <div class="precio">$9.000<small>COP</small></div>
+          <button class="btn-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img">🫔</div>
+      <div class="menu-info">
+        <div class="tag-veg">🌱 Vegano</div>
+        <h3>Wrap Vegetariano</h3>
+        <p>Tortilla de trigo integral, vegetales asados, hummus, espinaca y salsa de yogur.</p>
+        <div class="menu-footer">
+          <div class="precio">$11.000<small>COP</small></div>
+          <button class="btn-add">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEALTAD -->
+<section id="lealtad">
+  <div class="lealtad-inner">
+    <h2 class="section-title">Club de <span>Lealtad</span></h2>
+    <p class="section-sub">Acumula puntos con cada compra y desbloquea beneficios exclusivos</p>
+    <div class="loyalty-levels">
+      <div class="level-card">
+        <div class="level-icon">🥉</div>
+        <div class="level-name">Bronce</div>
+        <div class="level-desc">1 – 10 visitas</div>
+        <div class="level-bonus">5% descuento</div>
+      </div>
+      <div class="level-card">
+        <div class="level-icon">🥈</div>
+        <div class="level-name">Plata</div>
+        <div class="level-desc">11 – 25 visitas</div>
+        <div class="level-bonus">10% descuento</div>
+      </div>
+      <div class="level-card">
+        <div class="level-icon">🥇</div>
+        <div class="level-name">Oro</div>
+        <div class="level-desc">26 – 50 visitas</div>
+        <div class="level-bonus">15% descuento</div>
+      </div>
+      <div class="level-card">
+        <div class="level-icon">💎</div>
+        <div class="level-name">Diamante</div>
+        <div class="level-desc">50+ visitas</div>
+        <div class="level-bonus">20% + combos gratis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <h2 class="section-title">Tu <span>Opinión</span></h2>
+  <p class="section-sub">Ayúdanos a mejorar – cada comentario cuenta</p>
+
+  <div class="feedback-inner">
+    <div style="color: #aaaaaa; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 8px; text-align: center; text-transform: uppercase;">¿Cómo fue tu experiencia?</div>
+    <div class="stars-row" id="stars">
+      <span class="star" data-v="1">⭐</span>
+      <span class="star" data-v="2">⭐</span>
+      <span class="star" data-v="3">⭐</span>
+      <span class="star" data-v="4">⭐</span>
+      <span class="star" data-v="5">⭐</span>
+    </div>
+
+    <div class="form-group">
+      <label>Tu nombre</label>
+      <input placeholder="Ej. María García" type="text" />
+    </div>
+    <div class="form-group">
+      <label>¿Qué pediste?</label>
+      <select>
+        <option value="">Selecciona un producto…</option>
+        <option>Burger Clásica</option>
+        <option>Doble Smash</option>
+        <option>Perro Caliente</option>
+        <option>Papas Fritas</option>
+        <option>Burger Vegana</option>
+        <option>Combo BurgerZone</option>
+        <option>Malteada Artesanal</option>
+        <option>Wrap Vegetariano</option>
+        <option>Otro</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>¿Qué podemos mejorar?</label>
+      <textarea placeholder="Tu comentario nos ayuda a brindarte un mejor servicio…" rows="4"></textarea>
+    </div>
+    <button class="btn-enviar" onclick="enviarFeedback()">Enviar Opinión ✉️</button>
+    <div id="gracias" style="color: #5dba5d; display: none; font-size: 1.1rem; font-weight: 900; margin-top: 20px; text-align: center;">¡Gracias! Tu opinión fue enviada. 🙏</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#"><span>Burger</span>Zone</a>
+      <p>La tienda de comida rápida favorita de nuestra comunidad. Calidad real, precios justos y atención de primera.</p>
+      <div class="horario">
+        <div class="horario-row"><span>Lunes – Viernes</span><span>11:00 am – 9:00 pm</span></div>
+        <div class="horario-row"><span>Sábados</span><span>10:00 am – 10:00 pm</span></div>
+        <div class="horario-row"><span>Domingos</span><span>12:00 pm – 8:00 pm</span></div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menú</h4>
+      <ul>
+        <li><a href="#">🍔 Hamburguesas</a></li>
+        <li><a href="#">🌭 Perros Calientes</a></li>
+        <li><a href="#">🍟 Papas &amp; Snacks</a></li>
+        <li><a href="#">🥗 Opciones Veganas</a></li>
+        <li><a href="#">🥤 Bebidas</a></li>
+        <li><a href="#">💥 Combos del día</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">📍 Barrio Centro, Local 12</a></li>
+        <li><a href="#">📞 321 456 7890</a></li>
+        <li><a href="#">💬 WhatsApp</a></li>
+        <li><a href="#">📸 Instagram</a></li>
+        <li><a href="#">👍 Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 BurgerZone · Proyecto de Grado – Media Técnica · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<!-- BOTÓN WHATSAPP -->
+<a class="wa-float" href="https://wa.me/573214567890?text=Hola%2C+quiero+hacer+un+pedido+" target="_blank" title="Pedir por WhatsApp">💬</a>
+
+<script>
+  // Filtros del menú
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Botones agregar al pedido
+  document.querySelectorAll('.btn-add').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.textContent = '✓';
+      btn.style.background = '#2a7a2a';
+      setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; }, 1500);
+    });
+  });
+
+  // Estrellas de calificación
+  const stars = document.querySelectorAll('.star');
+  let selected = 0;
+  stars.forEach((s, i) => {
+    s.addEventListener('mouseover', () => {
+      stars.forEach((st, j) => st.style.filter = j <= i ? 'none' : 'grayscale(1)');
+    });
+    s.addEventListener('mouseout', () => {
+      stars.forEach((st, j) => st.style.filter = j < selected ? 'none' : 'grayscale(1)');
+    });
+    s.addEventListener('click', () => {
+      selected = i + 1;
+      stars.forEach((st, j) => {
+        st.classList.toggle('active', j < selected);
+        st.style.filter = j < selected ? 'none' : 'grayscale(1)';
+      });
+    });
+  });
+
+  // Enviar feedback
+  function enviarFeedback() {
+    document.getElementById('gracias').style.display = 'block';
+    setTimeout(() => document.getElementById('gracias').style.display = 'none', 4000);
+  }
+
+  // Animación de aparición al hacer scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp 0.6s ease both';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.obj-card, .menu-card, .level-card').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
